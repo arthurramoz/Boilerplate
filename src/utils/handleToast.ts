@@ -1,25 +1,5 @@
 import { toast } from 'react-toastify';
-import axios, { AxiosError } from 'axios';
-
-const isBackEndError = (err: any): err is AxiosError<{ message: string }> => {
-  if (err.response.data) {
-    return true;
-  }
-  return false;
-};
-
-const isStrapiError = (
-  err: any,
-): err is AxiosError<{
-  error: {
-    message: string;
-  };
-}> => {
-  if (err.response.data.error) {
-    return true;
-  }
-  return false;
-};
+import axios from 'axios';
 
 const notifyError = (message: string) =>
   toast.error(message, {
@@ -43,13 +23,9 @@ const errorTranslations: Record<string, string> = {
 
 export const getErrorMessage = (err: any): string => {
   if (axios.isAxiosError(err)) {
-    if (isStrapiError(err)) {
-      return err.response?.data.error.message as string;
-    }
-
-    if (isBackEndError(err)) {
-      return err.response?.data.message as string;
-    }
+    const data = err.response?.data;
+    const message = data?.error?.message ?? data?.message;
+    if (typeof message === 'string' && message) return message;
   }
 
   if (err instanceof Error) {
@@ -60,7 +36,7 @@ export const getErrorMessage = (err: any): string => {
     return err;
   }
 
-  return err?.message || '';
+  return err?.message || 'Erro inesperado';
 };
 
 const handleError = (err: any) => {
