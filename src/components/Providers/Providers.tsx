@@ -4,7 +4,6 @@ import { PropsWithChildren } from 'react';
 import { ToastContainer } from 'react-toastify';
 import { ThemeProvider } from 'styled-components';
 import 'react-toastify/dist/ReactToastify.css';
-import NextNProgress from 'nextjs-progressbar';
 
 import StyledComponentsRegistry from '@/libs/registry';
 import { GlobalStyle } from '@/styles/global';
@@ -32,10 +31,6 @@ const Providers = ({ children }: PropsWithChildren) => {
         <QueryClientProvider client={queryClient}>
           <GlobalStyle />
           <AuthProvider>
-            <NextNProgress
-              color={theme.colors.primary}
-              options={{ easing: 'ease', speed: 500 }}
-            />
             {children}
           </AuthProvider>
           <ToastContainer
