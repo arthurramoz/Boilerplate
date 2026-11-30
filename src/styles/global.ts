@@ -27,6 +27,7 @@ export const GlobalStyle = createGlobalStyle`
     cursor: pointer;
     }
   body {
+    font-family: system-ui, sans-serif;
     height: 100vh;
     text-rendering: optimizeLegibility;
     background: ${({ theme }) => theme.colors.white};
