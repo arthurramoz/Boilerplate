@@ -30,7 +30,7 @@ export const ChangeySchema = yup.object({
     .required('Senha é obrigatória')
     .min(6, 'Mínimo de 6 digitos')
     .max(10, 'Máximo de 10 digitos'),
-  confirmPassword: yup.string().required('Confirmação de senha é obrigatória'),
+  confirmPassword: yup.string().oneOf([yup.ref('password')], 'As senhas devem coincidir').required('Confirmação de senha é obrigatória'),
 });
 
 export type IChangePasswordSchema = yup.InferType<typeof ChangePasswordSchema>;
@@ -44,5 +44,6 @@ export const ChangePasswordSchema = yup.object({
     .max(10, 'Máximo de 10 digitos'),
   confirmPassword: yup
     .string()
+    .oneOf([yup.ref('password')], 'As senhas devem coincidir')
     .required('Confirmação da nova senha é obrigatória'),
 });
