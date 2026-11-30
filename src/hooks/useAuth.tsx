@@ -63,7 +63,7 @@ const AuthProvider = ({ children }: ChildrenProps) => {
     setUser({} as User);
   };
 
-  const publicRoutes = ['/login'];
+  const publicRoutes = ['/login', '/recovery'];
 
   if (loading) {
     return null;
