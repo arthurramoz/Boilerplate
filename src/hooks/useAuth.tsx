@@ -49,7 +49,12 @@ const AuthProvider = ({ children }: ChildrenProps) => {
     if (dataUser) {
       try {
         const saved = JSON.parse(dataUser);
-        if (saved && typeof saved.id === 'number' && typeof saved.email === 'string' && typeof saved.username === 'string') {
+        if (
+          saved &&
+          typeof saved.id === 'number' &&
+          typeof saved.email === 'string' &&
+          typeof saved.username === 'string'
+        ) {
           setUser(saved);
         }
       } catch {

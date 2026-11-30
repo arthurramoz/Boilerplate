@@ -8,7 +8,9 @@ const Navbar = () => {
   return (
     <NavbarContainer aria-label="Menu principal">
       <Link href="/home">Início</Link>
-      <button type="button" onClick={logout}>Sair</button>
+      <button type="button" onClick={logout}>
+        Sair
+      </button>
     </NavbarContainer>
   );
 };

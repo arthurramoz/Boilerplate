@@ -16,7 +16,9 @@ const LoginPage = () => {
   return (
     <main>
       <h1>Acesso de demonstração</h1>
-      <button type="button" onClick={enterDemo}>Entrar como visitante</button>
+      <button type="button" onClick={enterDemo}>
+        Entrar como visitante
+      </button>
       <Link href="/recovery">Recuperar acesso</Link>
     </main>
   );

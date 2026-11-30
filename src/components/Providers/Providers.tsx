@@ -30,9 +30,7 @@ const Providers = ({ children }: PropsWithChildren) => {
       <ThemeProvider theme={theme}>
         <QueryClientProvider client={queryClient}>
           <GlobalStyle />
-          <AuthProvider>
-            {children}
-          </AuthProvider>
+          <AuthProvider>{children}</AuthProvider>
           <ToastContainer
             style={{
               zIndex: 999999,
