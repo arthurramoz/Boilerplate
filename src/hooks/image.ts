@@ -24,6 +24,10 @@ export const buildFileUrl = (path?: string | null) => {
     return '';
   }
 
+  if (/^(https?:)?\/\//i.test(path)) {
+    return path;
+  }
+
   if (path.startsWith('/')) {
     return `${cleanBaseUrl}${path}`;
   }
