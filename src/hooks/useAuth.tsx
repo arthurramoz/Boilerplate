@@ -47,7 +47,14 @@ const AuthProvider = ({ children }: ChildrenProps) => {
     const dataUser = localStorage.getItem(localStorageKeys.user);
 
     if (dataUser) {
-      setUser(JSON.parse(dataUser));
+      try {
+        const saved = JSON.parse(dataUser);
+        if (saved && typeof saved.id === 'number' && typeof saved.email === 'string' && typeof saved.username === 'string') {
+          setUser(saved);
+        }
+      } catch {
+        localStorage.removeItem(localStorageKeys.user);
+      }
     }
 
     setLoading(false);
