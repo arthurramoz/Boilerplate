@@ -29,6 +29,14 @@ Quando o desenvolvimento envolver front-end ou design de interface:
 - Nenhum arquivo de backend deve passar de 400 linhas. Se passar, divida por responsabilidade (por exemplo: controller, service, repository, validações e tipos).
 - Exceções ao limite: migrations, testes e código gerado automaticamente.
 
+## Testes
+
+- Crie testes com Vitest para regras de negócio, validações, permissões e correções de bugs. Em telas, use Testing Library.
+- Deixe o teste ao lado do arquivo testado, com o final `.test.ts` ou `.test.tsx`.
+- Teste o comportamento que o usuário percebe. Não teste estilo nem detalhes internos.
+- Se um teste falhar, não o altere só para passar. Corrija a causa ou explique por que a regra mudou.
+- Antes de concluir, rode `yarn typecheck` e `yarn test`.
+
 ## Commits
 
 - Mensagens em inglês, curtas e diretas.
