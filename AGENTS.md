@@ -1,5 +1,11 @@
 # Regras de desenvolvimento
 
+## Código
+
+- Não escreva comentários no código. Deixe a intenção clara nos nomes de variáveis, funções e arquivos, e em funções pequenas.
+- Explique o motivo de uma decisão na mensagem do commit ou no pull request.
+- Não use comentários para desativar regras do lint ou do TypeScript. Corrija o código. Só mantenha um se for indispensável para o projeto funcionar.
+
 ## Frontend (design)
 
 Quando o desenvolvimento envolver front-end ou design de interface:

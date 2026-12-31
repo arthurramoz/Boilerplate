@@ -1,5 +1,3 @@
-/* eslint-disable react/jsx-no-constructed-context-values */
-
 'use client';
 
 import { localStorageKeys } from '@/utils/localStorageKeys';
@@ -8,8 +6,10 @@ import {
   createContext,
   ReactNode,
   SetStateAction,
+  useCallback,
   useContext,
   useEffect,
+  useMemo,
   useState,
 } from 'react';
 
@@ -67,13 +67,18 @@ const AuthProvider = ({ children }: ChildrenProps) => {
 
   const isAuthenticated = !!user.id;
 
-  const logout = () => {
+  const logout = useCallback(() => {
     localStorage.removeItem(localStorageKeys.user);
     localStorage.removeItem(localStorageKeys.accessToken);
     localStorage.removeItem(localStorageKeys.refreshToken);
 
     setUser({} as User);
-  };
+  }, []);
+
+  const session = useMemo(
+    () => ({ user, setUser, isAuthenticated, logout }),
+    [user, isAuthenticated, logout],
+  );
 
   const publicRoutes = ['/login', '/recovery'];
 
@@ -93,9 +98,7 @@ const AuthProvider = ({ children }: ChildrenProps) => {
   }
 
   return (
-    <AuthContext.Provider value={{ user, setUser, isAuthenticated, logout }}>
-      {children}
-    </AuthContext.Provider>
+    <AuthContext.Provider value={session}>{children}</AuthContext.Provider>
   );
 };
 

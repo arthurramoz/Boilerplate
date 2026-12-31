@@ -5,7 +5,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { localStorageKeys } from '@/utils/localStorageKeys';
 import AuthProvider, { useAuth } from './useAuth';
 
-// O redirect do Next interrompe a renderização lançando um erro.
 vi.mock('next/navigation', () => ({
   redirect: (path: string) => {
     throw new Error(`redirect:${path}`);
@@ -39,7 +38,6 @@ const openPage = (path: string) => {
 };
 
 describe('AuthProvider', () => {
-  // Evita poluir o terminal com os erros esperados do redirect.
   const ignoreError = (event: ErrorEvent) => event.preventDefault();
 
   beforeEach(() => {

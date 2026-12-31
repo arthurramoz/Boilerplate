@@ -2,7 +2,6 @@ import { fileURLToPath } from 'node:url';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vitest/config';
 
-// Mesmo fuso em qualquer máquina, para os testes de data não variarem.
 process.env.TZ = 'America/Sao_Paulo';
 
 export default defineConfig({

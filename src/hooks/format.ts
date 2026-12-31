@@ -2,7 +2,6 @@ export const FormatISOtoPTBR = (dataIso: string | undefined): string => {
   if (!dataIso) {
     return '';
   }
-  // Sem horário, o Date assume meia-noite em UTC e volta um dia no Brasil.
   const apenasData = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dataIso);
   if (apenasData) {
     const [, ano, mes, dia] = apenasData;
